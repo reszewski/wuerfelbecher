@@ -38,12 +38,13 @@ h1{font-size:18px;font-weight:500;margin:0;flex:1;white-space:nowrap;overflow:hi
 #count i.on{background:var(--ivory);opacity:1}
 header button{width:44px;height:44px;display:grid;place-items:center;flex:none}#open{margin-right:-12px}#sound{margin-right:-10px}
 header svg{width:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#open .c,#open.cup .b{display:none}#open.cup .c{display:block}
 #sound .m,#sound.mus path:not(.m){display:none}#sound.mus .m{display:block!important}#sound[aria-pressed=false] .w{display:none}#sound[aria-pressed=true] .x{display:none}
 </style>
 <header>
   <h1>Kniflička</h1>
   <div id="count" role="img" aria-label="Noch nicht gewürfelt"><span id="ctext">Wurf</span><i></i><i></i><i></i></div>
-  <button id="open" aria-label="Punkteblock"><svg viewBox="0 0 24 24"><path d="M5 5h14v16H5zM9 2.5v4M15 2.5v4M8.5 11h7M8.5 15.500h7"/></svg></button>
+  <button id="open" aria-label="Punkteblock"><svg viewBox="0 0 24 24"><path class="b" d="M5 5h14v16H5zM9 2.5v4M15 2.5v4M8.5 11h7M8.5 15.500h7"/><g class="c" transform="rotate(12 12 13)"><ellipse cx="12" cy="9" rx="7" ry="2.3"/><path d="M5 9l1.6 11c2 1.6 8.800 1.6 10.800 0L19 9M9 6.500 9.800 2l5 .9-.7 3.800"/></g></svg></button>
   <button id="sound" aria-label="Ton" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="w" d="M16.5 9a4 4 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11"/><path class="x" d="m17 9.5 5 5m0-5-5 5"/><path class="m" d="M9 18V6l10-2v11.5M9 9.5l10-2"/><circle class="m" cx="6.5" cy="18" r="2.5"/><circle class="m" cx="16.5" cy="15.5" r="2.5"/></svg></button>
 </header>
 
@@ -124,24 +125,34 @@ footer{padding:12px 16px 16px;display:grid;gap:8px;width:100%;max-width:532px;ma
 /* Punkteblock */
 #pad{flex:0 1 700px;overflow:auto;overscroll-behavior:contain}
 #pad table{border-collapse:separate;border-spacing:0;width:100%;height:100%;table-layout:fixed;font-size:15px}
-#pad th,#pad td{border-bottom:1px solid #1d3a2e30;height:32px;padding:0}
+#pad th,#pad td{border-bottom:1px solid #1d3a2e30;height:25px;padding:0;line-height:1.2}
 #pad td,#pad thead th{border-left:1px solid #1d3a2e30;text-align:center}
 #pad col:first-child{width:138px}
 #pad th[scope=row]{position:sticky;left:0;z-index:1;background:#fdf8ea;text-align:left;font-weight:500;padding:0 6px 0 10px;white-space:nowrap}
-#pad th svg{width:20px;height:20px;vertical-align:-5px;margin-right:8px}
-#pad th small{float:right;font-size:13px;font-weight:400;opacity:.7;line-height:1.7}
+#pad th svg{width:18px;height:18px;vertical-align:-4px;margin-right:8px}
+#pad th small{float:right;font-size:13px;font-weight:400;opacity:.7;line-height:1.4}
 #pad thead th{position:sticky;top:0;z-index:2;background:#fdf8ea;border-bottom:2px solid #1d3a2e;font:700 18px/1.2 Stift,cursive;color:#1b3f9c;padding:6px 4px 2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #pad thead td{position:sticky;top:0;left:0;z-index:3;background:#fdf8ea;border:0;border-bottom:2px solid #1d3a2e}
 #pad .sum>*{background:#e7e6cf;font-weight:700}#pad .sum th[scope=row]{background:#e7e6cf;font-weight:700}
 #pad .cut>*{border-bottom:2px solid #1d3a2e}
-#pad .all>*{font-size:17px;height:38px;border-bottom:0}
+#pad .all>*{font-size:17px;height:30px;border-bottom:0}
 #pad td.pen,#pad td button{font:700 20px/1 Stift,cursive;color:#1b3f9c}
 #pad .on{background:#ffe9a8}#pad thead .on{color:#1d3a2e}#pad .sum .on{background:#f0d98c}
-#pad td button{display:block;width:100%;height:100%;min-height:32px;color:#6f6a58;padding-top:4px}
+#pad td button{display:block;width:100%;height:100%;min-height:24px;color:#6f6a58;padding-top:3px}
 #pad td button.zero{opacity:.55}
 #pad td button[aria-pressed=true]{background:#1b3f9c;color:#fff;opacity:1}
 #pad button:focus-visible{outline-color:#1b3f9c;outline-offset:-3px}
-#acts{display:grid;gap:10px}
+/* Block füllt den Bildschirm unter der Leiste: Knöpfe nebeneinander und ganz unten */
+body{position:relative}
+#block{position:absolute;grid-area:2/1/4/2;inset:0 0 calc(-1*env(safe-area-inset-bottom)) 0;gap:8px;padding-top:2px;padding-bottom:max(12px,calc(env(safe-area-inset-bottom) - 10px))}
+body:has(#block:not([hidden])) footer{visibility:hidden}
+@media (max-height:520px) and (orientation:landscape){#block{grid-area:1/1/3/2}}
+#pad thead td button{font:500 13px/1.2 Rubik,sans-serif;color:#1d3a2e;text-align:left;text-decoration:underline;text-underline-offset:3px;padding:0 0 0 10px}
+#block .bar{flex:none}#block .bar h2{font-size:19px}
+#pad{flex:1 1 0;min-height:0}
+#acts{display:flex;gap:10px;flex:none}
+#acts button{flex:1 1 0;min-height:52px;line-height:1.15;padding:4px 8px}
+#acts .big{flex-grow:1.7;font-size:17px}#acts .line{font-size:15px}
 /* Mitspieler */
 #who{overflow:auto;padding:14px 14px 8px;flex:0 1 auto}
 #who label{display:flex;align-items:center;border-bottom:1px solid #1d3a2e40}
@@ -239,7 +250,7 @@ footer{padding:12px 16px 16px;display:grid;gap:8px;width:100%;max-width:532px;ma
   <button class="line" id="free">Nur würfeln, Punkte auf Papier</button>
 </section>
 <section class="sheet" id="block" role="dialog" aria-labelledby="bt" hidden>
-  <div class="bar"><h2 id="bt" aria-live="polite"></h2><button id="fresh">Neues Spiel</button></div>
+  <div class="bar"><h2 id="bt" aria-live="polite"></h2></div>
   <div id="pad" class="paper"></div>
   <div id="acts"><button class="big" id="write"></button><button class="line" id="bback">Zurück zu den Würfeln</button></div>
 </section>
@@ -313,7 +324,11 @@ const LOW=[
   {id:'gs',n:'Gr. Straße',w:40,pts:v=>run(v)>4?40:0},{id:'kn',n:'Kniflička',w:50,pts:v=>most(v)===5?50:0},{id:'ch',n:'Chance',pts:sum}];
 const ROWS=[...UP,...LOW];
 const upper=c=>UP.reduce((a,r)=>a+(c[r.id]||0),0),bonus=c=>upper(c)>=63?35:0;
-const total=c=>ROWS.reduce((a,r)=>a+(c[r.id]||0),0)+bonus(c);
+const total=c=>ROWS.reduce((a,r)=>a+(c[r.id]||0),0)+bonus(c)+(c.x||0);
+// Jeder weitere Kniflička (Feld schon mit 50 belegt): 50 Zusatzpunkte (c.x) und Joker, also Höchstwert in einem freien Feld nach Wahl
+const TOP={p3:30,p4:30,fh:25,ks:30,gs:40,ch:30};
+const again=()=>!!G&&S.n>0&&most(S.v)===5&&G.cards[G.turn].kn===50;
+const val=r=>again()?(r.f?r.f*5:TOP[r.id]):r.pts(S.v);
 const over=()=>!!G&&G.cards.every(c=>ROWS.every(r=>r.id in c));
 const esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const face=f=>`<svg viewBox="0 0 30 30" aria-hidden="true"><rect x="1" y="1" width="28" height="28" rx="6" fill="#fff" stroke="#1d3a2e" stroke-width="2"/>${PIPS[f].map(c=>`<circle cx="${8+(c-1)%3*7}" cy="${1+Math.ceil(c/3)*7}" r="2.7" fill="#1d3a2e"/>`).join('')}</svg>`;
@@ -324,27 +339,30 @@ function pad(){
   const row=(r,x='')=>`<tr class="${x}"><th scope="row">${r.f?face(r.f):''}${r.n}${r.w?`<small>${r.w}</small>`:''}</th>${each((c,i)=>{
     if(r.id in c)return`<td class="pen${on(i)}">${c[r.id]||'–'}</td>`;
     if(!can||i!==T)return`<td class="${on(i)}"></td>`;
-    const p=r.pts(S.v);return`<td class="on"><button data-c="${r.id}" class="${p?'':'zero'}" aria-pressed="${pick===r.id}" aria-label="${r.n}: ${p} Punkte">${p}</button></td>`})}</tr>`;
+    const p=val(r);return`<td class="on"><button data-c="${r.id}" class="${p?'':'zero'}" aria-pressed="${pick===r.id}" aria-label="${r.n}: ${p} Punkte">${p}</button></td>`})}</tr>`;
   const line=(n,f,x,w)=>`<tr class="sum ${x}"><th scope="row">${n}${w?`<small>${w}</small>`:''}</th>${each((c,i)=>`<td class="${on(i)}">${f(c)}</td>`)}</tr>`;
   const old=$('pad').scrollLeft,oldTop=$('pad').scrollTop;
-  $('pad').innerHTML=`<table style="min-width:${138+G.names.length*58}px"><colgroup><col>${each(()=>'<col>')}</colgroup><thead><tr><td></td>${G.names.map((n,i)=>`<th scope="col" class="${on(i)}">${esc(n)}</th>`).join('')}</tr></thead><tbody>`
+  $('pad').innerHTML=`<table style="min-width:${138+G.names.length*58}px"><colgroup><col>${each(()=>'<col>')}</colgroup><thead><tr><td><button data-new>Neues Spiel</button></td>${G.names.map((n,i)=>`<th scope="col" class="${on(i)}">${esc(n)}</th>`).join('')}</tr></thead><tbody>`
     +UP.map(r=>row(r)).join('')+line('Summe oben',upper,'')+line('Bonus',c=>bonus(c)||(UP.every(r=>r.id in c)?'–':''),'cut','ab 63')
-    +LOW.map((r,k)=>row(r,k===6?'cut':'')).join('')+line('Gesamt',total,'all')+'</tbody></table>';
+    +LOW.map(r=>row(r)).join('')+line('Zusatz',c=>c.x||'','cut','je 50')+line('Gesamt',total,'all')+'</tbody></table>';
   $('pad').scrollLeft=old;$('pad').scrollTop=oldTop;
   const w=$('write'),r=ROWS.find(x=>x.id===pick);
+  $('bt').parentNode.hidden=!done&&!(can&&again()); // Name steht schon in der oberen Leiste
   if(done){
     const best=Math.max(...G.cards.map(total)),win=G.names.filter((_,i)=>total(G.cards[i])===best);
     $('bt').textContent=G.names.length<2?`Geschafft: ${best} Punkte`:win.length>1?`${win.slice(0,-1).join(', ')} und ${win.at(-1)} gewinnen mit ${best} Punkten`:`${win[0]} gewinnt mit ${best} Punkten!`;
     w.textContent=G.names.length<2?'Noch eine Runde':'Revanche';w.disabled=false;w.hidden=false;
   }else{
-    $('bt').textContent=G.names[T]+' ist dran';w.hidden=!can;w.disabled=!r;
-    if(can)w.textContent=!r?'Feld antippen':r.pts(S.v)?`${r.pts(S.v)} Punkte eintragen`:`${r.n} streichen`;
+    $('bt').textContent=can&&again()?'Joker! 50 extra und ein Feld nach Wahl':G.names[T]+' ist dran';w.hidden=!can;w.disabled=!r;
+    if(can)w.textContent=!r?'Feld antippen':val(r)?`${val(r)}${again()?' + 50':''} Punkte eintragen`:`${r.n} streichen`;
   }
   $('bback').textContent=done?'Schließen':S.n&&S.n<3?'Weiter würfeln':'Zurück zu den Würfeln';
 }
 function show(id){
   for(const k of['setup','block','gods'])$(k).hidden=k!==id;
-  for(const e of[document.querySelector('header'),table,document.querySelector('footer')])e.inert=!!id;
+  for(const e of[table,document.querySelector('footer')])e.inert=!!id;
+  document.querySelector('header').inert=!!id&&id!=='block';
+  $('open').classList.toggle('cup',id==='block');ui();
 }
 function openBlock(){
   if(busy)return;if(!G)return openSetup();
@@ -354,7 +372,7 @@ function openBlock(){
 function write(){
   if(over())return begin(G.names,(G.first+1)%G.names.length);
   const r=ROWS.find(x=>x.id===pick);if(!r||!S.n)return;
-  const p=G.turn;G.cards[p][r.id]=r.pts(S.v);G.last={S,p,c:r.id};G.turn=(p+1)%G.names.length;
+  const p=G.turn,c=G.cards[p],x=again();c[r.id]=val(r);if(x)c.x=(c.x||0)+50;G.last={S,p,c:r.id,x};G.turn=(p+1)%G.names.length;
   S=fresh();pick=null;wake();knock(0,.2);save();draw();
   if(over())ceremony()
   else{show();cupIn()}
@@ -371,6 +389,9 @@ const hz=m=>440*2**((m-69)/12);
 // Langsamer Walzer in d-Moll: [Bass, Akkordtöne]
 const CH=[[38,[62,65,69]],[43,[62,67,70]],[36,[60,64,67]],[41,[60,65,69]],[46,[58,62,65]],[43,[58,62,67]],[45,[61,64,69]],[38,[57,62,65]]];
 const MEL=[[74,0,77],[79,77,74],[76,0,72],[77,0,0],[74,77,82],[81,79,0],[76,0,73],[74,0,0]];
+// Flotter Mittelteil: Polka in F-Dur, je Takt vier Achtel Melodie
+const PCH=[[41,[60,65,69]],[41,[60,65,69]],[43,[58,62,67]],[36,[58,64,67]],[36,[58,64,67]],[43,[58,62,67]],[36,[58,64,67]],[41,[60,65,69]]];
+const PMEL=[[77,81,84,81],[77,0,72,77],[79,82,86,82],[84,0,79,0],[76,79,82,79],[79,77,74,0],[72,76,79,82],[81,77,77,0]];
 function band(c,out){
   const dry=c.createGain(),wet=hall(c,3.2),wg=c.createGain();dry.connect(out);wg.gain.value=.55;wet.connect(wg).connect(out);
   const to=g=>{g.connect(dry);g.connect(wet)};
@@ -384,12 +405,22 @@ function band(c,out){
     const o=c.createOscillator(),f=c.createBiquadFilter(),g=c.createGain();o.type='sawtooth';o.frequency.value=hz(m-12);o.detune.value=d;f.type='lowpass';f.frequency.value=620;
     g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.022,t+len*.45);g.gain.linearRampToValueAtTime(0,t+len*1.25);
     o.connect(f).connect(g);to(g);o.start(t);o.stop(t+len*1.3)}};
-  return(n,t,beat)=>{
+  // Spielt Takt i ab Zeit t und gibt seine Länge zurück: 32 Takte Walzer, 24 Takte Polka, dann von vorn
+  return(i,t)=>{
+    const n=i%56,beat=.78;
+    if(n>31){
+      const k=n-32,q=.46*(k>22?1.45:k>21?1.15:1),[b,ch]=PCH[k%8],oct=k>7&&k<16?-12:0;
+      pluck(b,t,.2,.9);pluck(b+(k%8===7?0:7),t+q,.15,.8);
+      for(const o of[.5,1.5])ch.forEach((m,j)=>pluck(m,t+q*o+j*.008,.05,.45));
+      PMEL[k%8].forEach((m,j)=>{if(m)pluck(m+oct,t+q*j/2,j%2?.07:.095,1)});
+      return q*2;
+    }
     const[b,ch]=CH[n%8],pass=Math.floor(n/8)%4;
     pad(ch,t,beat*3);pluck(b,t,.2,3);pluck(b+12,t,.07,2);
     [1,2].forEach(k=>ch.forEach((m,i)=>pluck(m,t+beat*k+i*.035,.045,1.3)));
     if(pass===1||pass===3)MEL[n%8].forEach((m,k)=>{if(m)pluck(m+(pass===3?-12:0),t+beat*k,.085,2.4)});
     else if(pass===2)for(let k=0;k<6;k++)pluck(ch[(k*2+n)%3]+12,t+beat*k/2,.035,1.1);
+    return beat*3;
   };
 }
 function music(){
@@ -401,7 +432,7 @@ function music(){
     setInterval(()=>{
       if(!loud||!tune||ac.state!=='running')return;
       if(mus.t<ac.currentTime)mus.t=ac.currentTime+.1;
-      while(mus.t<ac.currentTime+1.2){mus.bar(mus.n++,mus.t,.78);mus.t+=.78*3}
+      while(mus.t<ac.currentTime+1.2)mus.t+=mus.bar(mus.n++,mus.t)
     },250);
   }
   mus?.g.gain.setTargetAtTime(run?($('gods').hidden?.5:.22):0,ac.currentTime,.5);
@@ -532,8 +563,8 @@ $('begin').onclick=()=>{
 };
 $('free').onclick=()=>{G=null;free=true;S=fresh();prev=null;save();draw();show()};
 $('sback').onclick=()=>show();
-$('open').onclick=openBlock;$('bback').onclick=()=>show();$('fresh').onclick=openSetup;$('write').onclick=write;
-$('pad').onclick=e=>{const b=e.target.closest('[data-c]');if(b){pick=pick===b.dataset.c?null:b.dataset.c;wake();knock(0,.15);pad();$('pad').querySelector(`[data-c=${b.dataset.c}]`)?.focus({preventScroll:true})}};
+$('open').onclick=()=>$('block').hidden?openBlock():show();$('bback').onclick=()=>show();$('write').onclick=write;
+$('pad').onclick=e=>{if(e.target.closest('[data-new]'))return openSetup();const b=e.target.closest('[data-c]');if(b){pick=pick===b.dataset.c?null:b.dataset.c;wake();knock(0,.15);pad();$('pad').querySelector(`[data-c=${b.dataset.c}]`)?.focus({preventScroll:true})}};
 
 function uiGame(){
   const all=S.h.every(x=>x>=0),end=over(),put=S.n===3||(all&&S.n>0),who=G.names[G.turn];
@@ -544,7 +575,7 @@ function uiGame(){
   alt.textContent=undo?'Letzten Eintrag zurücknehmen':'Eintragen';
   alt.classList.toggle('off',busy||!(undo||(S.n>0&&!put)));
   if(busy)return;
-  const v=S.v,hit=!S.n?'':most(v)===5?'Kniflička!':run(v)===5?'Große Straße!':full(v)?'Full House!':run(v)===4?'Kleine Straße!':most(v)===4?'Viererpasch!':'';
+  const v=S.v,hit=!S.n?'':again()?'Noch ein Kniflička! 50 extra und Joker.':most(v)===5?'Kniflička!':run(v)===5?'Große Straße!':full(v)?'Full House!':run(v)===4?'Kleine Straße!':most(v)===4?'Viererpasch!':'';
   hint.textContent=end?'Alle Felder sind voll.':!S.n?who+' ist dran.':hit?hit+(put?' Ab in den Block.':'')
     :S.n===3?'Das war der dritte Wurf.':all?'Alle Würfel bleiben liegen.'
     :S.h.some(x=>x>=0)?(S.n===2?'Noch ein Wurf mit dem Rest.':'Noch zwei Würfe mit dem Rest.'):'Antippen, was liegen bleiben soll.';
@@ -553,7 +584,7 @@ function uiGame(){
 function ui(){
   const all=S.h.every(x=>x>=0),left=3-S.n;
   [...$('count').querySelectorAll('i')].forEach((e,k)=>e.classList.toggle('on',k<S.n));
-  $('open').setAttribute('aria-label',G?'Punkteblock':'Spiel mit Punkteblock starten');
+  $('open').setAttribute('aria-label',!$('block').hidden?'Zurück zum Würfelbecher':G?'Punkteblock':'Spiel mit Punkteblock starten');
   $('count').setAttribute('aria-label',S.n?`Wurf ${S.n} von 3`:'Noch nicht gewürfelt');
   cup.classList.toggle('on',!S.n||busy);cup.disabled=busy||S.n>0;
   if(G)return uiGame();
@@ -624,7 +655,7 @@ function cupIn(){
 }
 function back(){
   if(busy)return;
-  if(G){const l=G.last;if(!l)return;delete G.cards[l.p][l.c];G.turn=l.p;S=l.S;G.last=null;draw();return save()}
+  if(G){const l=G.last;if(!l)return;delete G.cards[l.p][l.c];if(l.x)G.cards[l.p].x-=50;G.turn=l.p;S=l.S;G.last=null;draw();return save()}
   if(!prev)return;S=prev;prev=null;draw();save()}
 
 // Klackern: kurze gefilterte Rauschimpulse
